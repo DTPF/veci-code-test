@@ -1,0 +1,191 @@
+:root {
+  --primary: #324bff;
+  --primary-dark: #2439d6;
+  --text: #333;
+  --placeholder: #999;
+  --surface: #f7f7f7;
+  --border: #ccc;
+  --shadow: rgb(0 0 0 / 12%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb) fixed;
+  color: var(--text);
+  font-family: Montserrat, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+/* body in the vanilla version, #root in the React one */
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.card {
+  width: min(900px, 100%);
+  padding: clamp(24px, 6vw, 50px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 6px var(--shadow);
+}
+
+.card__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.card__text {
+  margin: 0 0 33px;
+  text-align: center;
+}
+
+.list {
+  height: 227px;
+  margin: 0;
+  padding: 12px 10px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  list-style: none;
+}
+
+.list__item {
+  padding: 7px 15px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Only with a mouse: on touch screens the hover stays after the tap */
+@media (hover: hover) {
+  .list__item:hover {
+    background: #ececec;
+  }
+}
+
+.list__item[aria-selected='true'] {
+  background: var(--primary);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.actions--end {
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 49px;
+  padding: 0 29px;
+  border: 1px solid var(--primary);
+  border-radius: 50px;
+  background: #fff;
+  color: var(--primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #eef0ff;
+}
+
+.btn--primary {
+  padding: 0 49px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+}
+
+.btn--push {
+  margin-left: auto;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn:focus-visible,
+.list__item:focus-visible,
+.prompt__input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.prompt {
+  width: min(700px, 100% - 32px);
+  margin-top: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: inherit;
+  box-shadow: 0 10px 12px var(--shadow);
+}
+
+.prompt::backdrop {
+  background: rgb(0 0 0 / 10%);
+}
+
+.prompt__form {
+  padding: clamp(24px, 6vw, 50px);
+}
+
+.prompt__title {
+  display: block;
+  margin-bottom: 20px;
+  line-height: 1.375rem;
+}
+
+.prompt__input {
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.prompt__input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Less padding on phones, so the three buttons fit in one row from 360px wide */
+@media (max-width: 480px) {
+  .btn {
+    padding: 0 16px;
+  }
+
+  .btn--primary {
+    padding: 0 24px;
+  }
+}
